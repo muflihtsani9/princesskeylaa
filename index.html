@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permintaan Maaf untuk Satria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Petit+Formal+Script&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dark-romantic.css" />
+  <link rel="stylesheet" href="css/performance.css" />
+  <link rel="stylesheet" href="css/gpu-optimization.css" />
+  <!-- Device tier detection: runs synchronously so later scripts can read window.DeviceTier -->
+  <script src="js/device-tier-system.js"></script>
+</head>
+<body>
+
+  <!-- ===== GLOBAL CINEMATIC BACKGROUND (fixed, z=-10, one unified layer) ===== -->
+  <div id="global-bg-layer" aria-hidden="true"></div>
+
+  <!-- ===== INTRO SCENE ===== -->
+  <div id="intro-scene">
+    <canvas id="particle-canvas-intro"></canvas>
+    <div id="gift-wrapper">
+      <div id="gift-container" onclick="openGift()">
+        <div id="gift-box">
+          <div class="gift-lid">
+            <div class="ribbon-h"></div>
+            <div class="ribbon-v"></div>
+            <div class="bow">
+              <div class="bow-left"></div>
+              <div class="bow-right"></div>
+              <div class="bow-center"></div>
+            </div>
+          </div>
+          <div class="gift-body">
+            <div class="ribbon-body-h"></div>
+            <div class="ribbon-body-v"></div>
+          </div>
+        </div>
+        <p class="gift-hint">✨ tap to open ✨</p>
+      </div>
+      <div id="bloom-container"></div>
+    </div>
+    <div id="petal-rain-intro"></div>
+    <div id="intro-overlay"></div>
+  </div>
+
+  <!-- Fixed ambient layers — live at body level so they cover ALL sections -->
+  <div class="cinematic-vignette"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div id="falling-petals"></div>
+
+  <!-- ===== MAIN WEBSITE ===== -->
+  <div id="main-site" class="hidden">
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">a sincere apology in bloom</p>
+        <h1 class="hero-title">
+          <span class="line1">Untuk Satria,</span>
+          <span class="line2 italic">Maafkan Aku</span>
+        </h1>
+        <p class="hero-sub">Setiap kelopak mewakili penyesalan yang ingin kubagikan padamu.</p>
+        <div class="hero-flowers">
+          <svg class="hero-flower" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g class="flower-group">
+              <ellipse cx="50" cy="30" rx="12" ry="22" fill="rgba(255,182,193,0.85)" class="petal p1"/>
+              <ellipse cx="50" cy="30" rx="12" ry="22" fill="rgba(255,182,193,0.85)" class="petal p2" transform="rotate(60,50,50)"/>
+              <ellipse cx="50" cy="30" rx="12" ry="22" fill="rgba(255,182,193,0.85)" class="petal p3" transform="rotate(120,50,50)"/>
+              <ellipse cx="50" cy="30" rx="12" ry="22" fill="rgba(255,192,203,0.85)" class="petal p4" transform="rotate(180,50,50)"/>
+              <ellipse cx="50" cy="30" rx="12" ry="22" fill="rgba(255,192,203,0.85)" class="petal p5" transform="rotate(240,50,50)"/>
+              <ellipse cx="50" cy="30" rx="12" ry="22" fill="rgba(255,192,203,0.85)" class="petal p6" transform="rotate(300,50,50)"/>
+              <circle cx="50" cy="50" r="10" fill="rgba(255,220,180,0.95)"/>
+            </g>
+          </svg>
+        </div>
+        <a href="#message" class="scroll-btn">
+          <span>Scroll to discover</span>
+          <div class="scroll-arrow">↓</div>
+        </a>
+      </div>
+      
+        
+        
+        
+      </div>
+    </section>
+
+    <!-- ===== MESSAGE ===== -->
+    <section id="message">
+      <div class="section-inner">
+        <div class="message-card glass">
+          <div class="card-flowers-top">
+            <span class="inline-flower">🌸</span>
+            <span class="inline-flower delay1">🌺</span>
+            <span class="inline-flower delay2">🌸</span>
+          </div>
+          <p class="msg-label">dari hatiku</p>
+          <h2 class="msg-title">Tolong Maafkan<br/><em>Kesalahanku</em><br/>yang terjadi.</h2>
+          <p class="msg-body">Aku tahu kata maaf tidak cukup, tapi aku ingin kau tahu aku sangat menyesal. Semua ini dibuat karena aku benar-benar ingin memperbaiki keadaan antara kita.</p>
+          <p class="msg-body">Setiap bunga ini adalah ungkapan penyesalan dan harapan agar kamu bisa memberi kesempatan lagi, memaafkanku dengan hati yang tulus.</p>
+          <div class="msg-signature">— Dengan penuh penyesalan</div>
+        </div>
+      </div>
+      <div class="section-petals">
+        <div class="s-petal sp1">🌸</div>
+        <div class="s-petal sp2">🌺</div>
+        <div class="s-petal sp3">🌼</div>
+        <div class="s-petal sp4">🌸</div>
+        <div class="s-petal sp5">🌷</div>
+      </div>
+    </section>
+
+    <!-- ===== REASONS ===== -->
+    <section id="reasons">
+      <div class="section-inner">
+        <p class="section-eyebrow">seratus alasan untuk meminta maaf</p>
+        <h2 class="section-title">Why I'm Sorry</h2>
+        <div class="reasons-grid">
+          <div class="reason-card glass reveal-card"><div class="reason-icon">🌹</div><h3>My Mistake</h3><p>I know I hurt you, and I wish I could undo everything with a single word.</p></div>
+          <div class="reason-card glass reveal-card delay1"><div class="reason-icon">💫</div><h3>My Regret</h3><p>Every moment since then has reminded me how much I value you.</p></div>
+          <div class="reason-card glass reveal-card delay2"><div class="reason-icon">🌸</div><h3>My Promise</h3><p>I want to be better and show you that I can learn from this.</p></div>
+          <div class="reason-card glass reveal-card delay3"><div class="reason-icon">✨</div><h3>My Hope</h3><p>I hope we can heal, move forward, and find peace again.</p></div>
+          <div class="reason-card glass reveal-card delay4"><div class="reason-icon">🌺</div><h3>My Respect</h3><p>I respect your feelings and I am sorry for making you feel anything less than cherished.</p></div>
+          <div class="reason-card glass reveal-card delay5"><div class="reason-icon">💖</div><h3>My Heart</h3><p>Everything I do now comes from a place of sincerity and care.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GARDEN ===== -->
+    <section id="garden">
+      <div class="garden-bg"></div>
+      <div class="section-inner">
+        <p class="section-eyebrow">our secret garden</p>
+        <h2 class="section-title garden-title">A Garden Grown<br/><em>Just For You</em></h2>
+        <div class="flower-garden">
+          <div class="garden-flower gf1"><div class="gf-bloom">🌹</div><div class="gf-stem"></div><div class="gf-tooltip glass"><strong>Rose</strong><span>Endless Love</span></div></div>
+          <div class="garden-flower gf2"><div class="gf-bloom">🌸</div><div class="gf-stem"></div><div class="gf-tooltip glass"><strong>Cherry Blossom</strong><span>Gentle Beauty</span></div></div>
+          <div class="garden-flower gf3"><div class="gf-bloom">🪷</div><div class="gf-stem"></div><div class="gf-tooltip glass"><strong>Lotus</strong><span>Pure Heart</span></div></div>
+          <div class="garden-flower gf4"><div class="gf-bloom">🌺</div><div class="gf-stem"></div><div class="gf-tooltip glass"><strong>Hibiscus</strong><span>Delicate Passion</span></div></div>
+          <div class="garden-flower gf5"><div class="gf-bloom">🌼</div><div class="gf-stem"></div><div class="gf-tooltip glass"><strong>Daisy</strong><span>True Devotion</span></div></div>
+          <div class="garden-flower gf6"><div class="gf-bloom">🌷</div><div class="gf-stem"></div><div class="gf-tooltip glass"><strong>Tulip</strong><span>Perfect Happiness</span></div></div>
+          <div class="garden-flower gf7"><div class="gf-bloom">🌻</div><div class="gf-stem"></div><div class="gf-tooltip glass"><strong>Sunflower</strong><span>Warmth & Joy</span></div></div>
+        </div>
+        <p class="garden-note">✨ hover each flower to discover its meaning ✨</p>
+      </div>
+    </section>
+
+    <!-- ===== MEMORIES ===== -->
+    <section id="memories">
+      <div class="section-inner">
+        <p class="section-eyebrow">captured in time</p>
+        <h2 class="section-title">Your Handsome<br/><em>Pictures</em></h2>
+        <div class="gallery-grid">
+          <div class="gallery-card glass gc1"><img src="assets/images/img1.jpeg" class="gallery-img" alt="Photo 1"><div class="gallery-caption">you</div></div>
+          <div class="gallery-card glass gc2"><img src="assets/images/img2.jpeg" class="gallery-img" alt="Photo 2"><div class="gallery-caption">are</div></div>
+          <div class="gallery-card glass gc3"><img src="assets/images/img3.jpeg" class="gallery-img" alt="Photo 3"><div class="gallery-caption">so</div></div>
+          <div class="gallery-card glass gc4"><img src="assets/images/img4.jpeg" class="gallery-img" alt="Photo 4"><div class="gallery-caption">handsome</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINALE ===== -->
+    <section id="finale">
+      <canvas id="finale-canvas"></canvas>
+      <div class="finale-inner">
+        <div class="finale-flowers">
+          <span class="ff">🌸</span><span class="ff delay1">🌺</span><span class="ff delay2">🌹</span><span class="ff delay3">🌸</span><span class="ff delay4">🌷</span>
+        </div>
+        <p class="finale-eyebrow">always & forever</p>
+        <h2 class="finale-title">You Are Loved<br/><em>Beyond Words</em></h2>
+        <p class="finale-body">No matter where life takes us, please know how truly sorry I am. I hope this is the first step toward healing what I broke.</p>
+        <div class="finale-heart"><div class="heart-pulse">💗</div></div>
+        <p class="finale-sig">With a humble heart, untuk Satria.</p>
+      </div>
+    </section>
+
+    <footer><p>🌸 crafted with love & petals 🌸</p></footer>
+  </div>
+
+  <!-- Scripts — tier already set in <head>; engine files load in dependency order -->
+  <script src="js/render-loop.js"></script>
+  <script src="js/particle-pool.js"></script>
+  <script src="js/performance-manager.js"></script>
+  <script src="js/canvas-flower-engine.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/audio-system.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
